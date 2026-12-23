@@ -1,0 +1,59 @@
+{
+  "name": "minoiya",
+  "description": "Base foundation and modular TypeScript ESM HTTP starter built for scalable systems",
+  "keywords": [
+    "architecture",
+    "backend",
+    "boilerplate",
+    "esm",
+    "http",
+    "https",
+    "minoiya",
+    "modular",
+    "nodejs",
+    "starter",
+    "typescript"
+  ],
+  "author": "Agung Dirgantara <agungmasda29@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true });\" && tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "start:dev": "tsx watch --conditions=development --env-file-if-exists=.env main.ts",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format:check": "prettier --check .",
+    "format:fix": "prettier --write --ignore-unknown .",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "oxlint --fix",
+      "prettier --write --ignore-unknown"
+    ],
+    "*.{js,json,md,yml,yaml}": [
+      "prettier --write --ignore-unknown"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "oxlint": "^1.98.0",
+    "prettier": "3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.30.1"
+}
